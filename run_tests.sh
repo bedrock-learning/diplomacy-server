@@ -37,13 +37,14 @@ echo "         ESLINT TESTS         "
 echo "------------------------------"
 echo ""
 if [ -f "$DIR/diplomacy/web/node_modules/.bin/eslint" ]; then
-    if [ -z ${NVM_DIR+x} ]; then
-        export NVM_DIR="$HOME/.nvm"
-        [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-        [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+    export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+    [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+    cd "$DIR/diplomacy/web/"
+    if command -v nvm >/dev/null 2>&1; then
+        nvm use || FAILED=1
     fi
-    cd $DIR/diplomacy/web/
-    node_modules/.bin/eslint --ext js,jsx . || FAILED=1
+    npm run lint || FAILED=1
+    npm test || FAILED=1
     npm run build || FAILED=1
     cd -
 else

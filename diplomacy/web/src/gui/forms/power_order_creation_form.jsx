@@ -16,12 +16,11 @@
 // ==============================================================================
 import React from 'react';
 import {Forms} from "../components/forms";
+import {HotKey} from "../components/hot_key";
 import {ORDER_BUILDER} from "../utils/order_building";
 import {STRINGS} from "../../diplomacy/utils/strings";
 import PropTypes from "prop-types";
 import {Power} from "../../diplomacy/engine/power";
-
-const HotKey = require('react-shortcut');
 
 export class PowerOrderCreationForm extends React.Component {
     constructor(props) {
@@ -97,10 +96,10 @@ export class PowerOrderCreationForm extends React.Component {
                         (this.props.power.wait ? 'success' : 'danger')
                     )}
                     {votes}
-                    <HotKey keys={['escape']} onKeysCoincide={onReset}/>
+                    <HotKey keyName="escape" onPress={onReset}/>
                     {this.props.orderTypes.map((letter, index) => (
-                        <HotKey key={index} keys={[letter.toLowerCase()]}
-                                onKeysCoincide={() => onSetOrderType(letter)}/>
+                        <HotKey key={index} keyName={letter.toLowerCase()}
+                                onPress={() => onSetOrderType(letter)}/>
                     ))}
                 </form>
             </div>

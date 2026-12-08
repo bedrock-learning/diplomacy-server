@@ -19,9 +19,13 @@ import {Maps} from "./mapList";
 import {FancyBox} from "../../components/fancyBox";
 import PropTypes from "prop-types";
 
+const mapImages = import.meta.glob('../../../diplomacy/maps/svg/*.svg', {
+    eager: true, query: '?url', import: 'default'
+});
+
 export class PanelChooseMap extends React.Component {
     render() {
-        const mapImg = require(`../../../diplomacy/maps/svg/${this.props.params.map.svgName()}.svg`);
+        const mapImg = mapImages[`../../../diplomacy/maps/svg/${this.props.params.map.svgName()}.svg`];
         const mapEntries = [];
         let count = 0;
         for (let mapInfo of Maps) {
