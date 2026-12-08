@@ -15,7 +15,7 @@
 //  with this program.  If not, see <https://www.gnu.org/licenses/>.
 // ==============================================================================
 import React from "react";
-import Scrollchor from 'react-scrollchor';
+import scrollchorModule from 'react-scrollchor';
 import {HotKey} from "../components/hot_key";
 import {SelectLocationForm} from "../forms/select_location_form";
 import {SelectViaForm} from "../forms/select_via_form";
@@ -34,7 +34,7 @@ import {Diplog} from "../../diplomacy/utils/diplog";
 import {Table} from "../components/table";
 import {PowerView} from "../utils/power_view";
 import {DipStorage} from "../utils/dipStorage";
-import Helmet from 'react-helmet';
+import {Helmet} from 'react-helmet';
 import {Navigation} from "../components/navigation";
 import {PageContext} from "../components/page_context";
 import PropTypes from 'prop-types';
@@ -50,6 +50,8 @@ import {SvgModern} from "../maps/modern/SvgModern";
 import {SvgPure} from "../maps/pure/SvgPure";
 import {MapData} from "../utils/map_data";
 import {Queue} from "../../diplomacy/utils/queue";
+
+const Scrollchor = scrollchorModule.default ?? scrollchorModule;
 
 /* Order management in game page.
  * When editing orders locally, we have to compare it to server orders

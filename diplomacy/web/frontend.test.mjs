@@ -3,7 +3,7 @@ import test from 'node:test';
 import {createServer} from 'vite';
 import {HotKey} from './src/gui/components/hot_key.js';
 
-test('the development server compiles the JSX entry and resolves all map previews', async () => {
+test('the development server compiles the JSX entry, map previews, and game view imports', async () => {
     const server = await createServer({
         optimizeDeps: {noDiscovery: true, include: []},
         server: {middlewareMode: true, ws: false, watch: null}
@@ -16,6 +16,9 @@ test('the development server compiles the JSX entry and resolves all map preview
         for (const name of ['ancmed', 'modern', 'pure', 'standard']) {
             assert.ok(mapPicker.code.includes(`/diplomacy/maps/svg/${name}.svg?import&url`), name);
         }
+
+        const game = await server.transformRequest('/src/gui/pages/content_game.jsx');
+        assert.match(game.code, /import\s*\{\s*Helmet\s*\}\s*from ["'][^"']*react-helmet\//);
     } finally {
         await server.close();
     }
