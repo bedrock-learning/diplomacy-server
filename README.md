@@ -66,12 +66,10 @@ to_saved_game_format(game, output_path='game.json')
 
 It is also possible to install a web interface in React to play against bots and/or other humans and to visualize games.
 
-The web interface can be installed with:
+The web interface requires Node.js 22.13 or later in the 22.x release line, or
+Node.js 24 or later. With Node.js installed, set it up with:
 
 ```bash
-# Install NVM
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.34.0/install.sh | bash
-
 # Clone repo
 git clone https://github.com/diplomacy/diplomacy.git
 
@@ -82,8 +80,7 @@ pip install -r requirements_dev.txt
 
 # Build node modules
 cd diplomacy/web
-npm install .
-npm install . --only=dev
+npm ci
 
 # In a terminal window or tab - Launch React server
 npm start
@@ -93,6 +90,8 @@ python -m diplomacy.server.run
 ```
 
 The web interface will be accessible at http://localhost:3000.
+
+Run `npm run build` from `diplomacy/web` to write the static site to `diplomacy/web/build`.
 
 To login, users can use admin/password or username/password. Additional users can be created by logging in with a username that does not exist in the database.
 

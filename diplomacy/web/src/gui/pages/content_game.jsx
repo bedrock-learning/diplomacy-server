@@ -15,7 +15,8 @@
 //  with this program.  If not, see <https://www.gnu.org/licenses/>.
 // ==============================================================================
 import React from "react";
-import Scrollchor from 'react-scrollchor';
+import scrollchorModule from 'react-scrollchor';
+import {HotKey} from "../components/hot_key";
 import {SelectLocationForm} from "../forms/select_location_form";
 import {SelectViaForm} from "../forms/select_via_form";
 import {Order} from "../utils/order";
@@ -33,7 +34,7 @@ import {Diplog} from "../../diplomacy/utils/diplog";
 import {Table} from "../components/table";
 import {PowerView} from "../utils/power_view";
 import {DipStorage} from "../utils/dipStorage";
-import Helmet from 'react-helmet';
+import {Helmet} from 'react-helmet';
 import {Navigation} from "../components/navigation";
 import {PageContext} from "../components/page_context";
 import PropTypes from 'prop-types';
@@ -50,7 +51,7 @@ import {SvgPure} from "../maps/pure/SvgPure";
 import {MapData} from "../utils/map_data";
 import {Queue} from "../../diplomacy/utils/queue";
 
-const HotKey = require('react-shortcut');
+const Scrollchor = scrollchorModule.default ?? scrollchorModule;
 
 /* Order management in game page.
  * When editing orders locally, we have to compare it to server orders
@@ -1139,10 +1140,10 @@ export class ContentGame extends React.Component {
                     </div>
                     <div className={'col-xl'}>{orderView}</div>
                 </Row>
-                {toDisplay && <HotKey keys={['arrowleft']} onKeysCoincide={this.onDecrementPastPhase}/>}
-                {toDisplay && <HotKey keys={['arrowright']} onKeysCoincide={this.onIncrementPastPhase}/>}
-                {toDisplay && <HotKey keys={['home']} onKeysCoincide={this.displayFirstPastPhase}/>}
-                {toDisplay && <HotKey keys={['end']} onKeysCoincide={this.displayLastPastPhase}/>}
+                {toDisplay && <HotKey keyName="arrowleft" onPress={this.onDecrementPastPhase}/>}
+                {toDisplay && <HotKey keyName="arrowright" onPress={this.onIncrementPastPhase}/>}
+                {toDisplay && <HotKey keyName="home" onPress={this.displayFirstPastPhase}/>}
+                {toDisplay && <HotKey keyName="end" onPress={this.displayLastPastPhase}/>}
             </Tab>
         );
     }
@@ -1168,10 +1169,10 @@ export class ContentGame extends React.Component {
                         )}
                     </div>
                 </Row>
-                {toDisplay && <HotKey keys={['arrowleft']} onKeysCoincide={this.onDecrementPastPhase}/>}
-                {toDisplay && <HotKey keys={['arrowright']} onKeysCoincide={this.onIncrementPastPhase}/>}
-                {toDisplay && <HotKey keys={['home']} onKeysCoincide={this.displayFirstPastPhase}/>}
-                {toDisplay && <HotKey keys={['end']} onKeysCoincide={this.displayLastPastPhase}/>}
+                {toDisplay && <HotKey keyName="arrowleft" onPress={this.onDecrementPastPhase}/>}
+                {toDisplay && <HotKey keyName="arrowright" onPress={this.onIncrementPastPhase}/>}
+                {toDisplay && <HotKey keyName="home" onPress={this.displayFirstPastPhase}/>}
+                {toDisplay && <HotKey keyName="end" onPress={this.displayLastPastPhase}/>}
             </Tab>
         );
     }
